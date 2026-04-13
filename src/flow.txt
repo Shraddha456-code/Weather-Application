@@ -1,0 +1,40 @@
+                    ┌────────────────────────────┐
+                    │        User Action          │
+                    │  (enter city / use location)│
+                    └─────────────┬───────────────┘
+                                  │
+                                  ▼
+                      ┌──────────────────────────┐
+                      │     <SearchSection />     │
+                      │---------------------------│
+                      │ Builds API_URL using city │
+                      │ name or GPS coordinates   │
+                      │ Calls getWeatherDetails() │
+                      │     (from App via props)  │
+                      └─────────────┬─────────────┘
+                                    │
+                                    ▼
+                     ┌───────────────────────────────┐
+                     │           App.jsx              │
+                     │-------------------------------│
+                     │  Function: getWeatherDetails() │
+                     │   → fetch(API_URL)             │
+                     │   → parse JSON response        │
+                     │   → extract: temp, desc, code  │
+                     │   → setCurrentWeather()        │
+                     │   → combine hourly data        │
+                     │   → filterHourlyForecast()     │
+                     └──────────────┬────────────────┘
+                                    │
+                  ┌─────────────────┼─────────────────┐
+                  │                                     │
+                  ▼                                     ▼
+     ┌──────────────────────────┐        ┌──────────────────────────┐
+     │ <CurrentWeather />       │        │  <HourlyWeatherItem />   │
+     │--------------------------│        │ (repeated for each hour) │
+     │ Props: currentWeather    │        │ Props: hourlyWeather     │
+     │ Shows:                   │        │ Shows:                   │
+     │  🌤️ Icon                 │        │  🕒 Time                 │
+     │  🌡️ Temperature (ºC)     │        │  🌡️ Temp (ºC)           │
+     │  📝 Description           │        │  🌤️ Weather icon        │
+     └──────────────────────────┘        └──────────────────────────┘
